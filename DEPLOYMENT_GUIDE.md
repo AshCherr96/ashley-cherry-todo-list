@@ -1,5 +1,13 @@
 # Frontend Deployment Guide
 
+## 🎉 Live Deployment
+
+✨ **This application is now live!**
+
+👉 **[View the Live App on Render](https://ashley-cherry-todo-list.onrender.com)**
+
+The application is currently deployed on Render and accessible to the public. See [Option 5: Render (Current)](#option-5-render-current-deployment) below for details.
+
 ## Overview
 
 Your React + Vite frontend is now ready for production deployment. This guide covers the process and all deployment options.
@@ -209,6 +217,48 @@ jobs:
 6. **Deploy** - Railway handles everything!
 
 7. **Connect your domain** in Railway Dashboard
+
+---
+
+### Option 5: Render (Current) ⭐ LIVE
+
+**Status**: ✅ Currently deployed and running at https://ashley-cherry-todo-list.onrender.com
+
+**Benefits**:
+- Zero-downtime deployments
+- Automatic redeploys on GitHub push
+- Built-in SSL/TLS certificate
+- Global CDN for fast content delivery
+- Free tier available with pay-as-you-go for custom domains
+
+**Setup Instructions**:
+
+1. **Go to https://render.com and sign up with GitHub**
+
+2. **Create a new Web Service**:
+   - Connect your GitHub repository
+   - Select `ashley-cherry-todo-list`
+
+3. **Configure the Service**:
+   - **Environment**: Node
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm run preview` (or `npm run dev` for development)
+   - **Publish Directory**: `dist`
+
+4. **Add Environment Variables**:
+   - In Render Dashboard → Environment
+   - Add: `VITE_API_URL` = `https://ctd-learns-node-l42tx.ondigitalocean.app`
+   - Add: `VITE_RECAPTCHA_SITE_KEY` = your key
+
+5. **Deploy**:
+   - Click "Create Web Service"
+   - Render automatically builds and deploys
+   - Your app will be live at `https://ashley-cherry-todo-list.onrender.com`
+
+6. **Future Deployments**:
+   - Every push to `main` branch automatically redeploys
+   - View deployment logs in Render Dashboard
+   - Rollback to previous versions if needed
 
 ---
 
