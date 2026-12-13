@@ -1,6 +1,7 @@
 import React, { useEffect, useReducer } from 'react';
 import { useSearchParams } from 'react-router-dom'; // React Router v7 hook
 import { useAuth } from '../contexts/AuthContext'; 
+import { getApiUrl } from '../utils/apiConfig';
 import { todoReducer, initialTodoState, TODO_ACTIONS } from '../reducers/todoReducer';
 import TodoForm from '../features/Todos/TodoForm';
 import TodoList from '../features/Todos/TodoList/TodoList';
@@ -53,7 +54,7 @@ function TodosPage() {
 
         const params = new URLSearchParams(paramsObject);
 
-        const response = await fetch(`/api/tasks?${params}`, {
+        const response = await fetch(getApiUrl(`/api/tasks?${params}`), {
           method: 'GET',
           headers: {
             'X-CSRF-TOKEN': token,
@@ -101,7 +102,7 @@ function TodosPage() {
     dispatch({ type: TODO_ACTIONS.ADD_TODO_START, payload: { placeholder: newTodoPlaceholder } });
 
     try {
-      const response = await fetch('/api/tasks', {
+      const response = await fetch(getApiUrl('/api/tasks'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -131,7 +132,7 @@ function TodosPage() {
     dispatch({ type: TODO_ACTIONS.COMPLETE_TODO_START, payload: { id } });
 
     try {
-      const response = await fetch(`/api/tasks/${id}`, {
+      const response = await fetch(getApiUrl(`/api/tasks/${id}`), {
         method: 'PATCH', 
         headers: {
           'Content-Type': 'application/json',
@@ -165,7 +166,7 @@ function TodosPage() {
     dispatch({ type: TODO_ACTIONS.UPDATE_TODO_START, payload: { editedTodo } });
 
     try {
-      const response = await fetch(`/api/tasks/${editedTodo.id}`, {
+      const response = await fetch(getApiUrl(`/api/tasks/${editedTodo.id}`), {
         method: 'PATCH', 
         headers: {
           'Content-Type': 'application/json',
@@ -200,7 +201,7 @@ function TodosPage() {
     dispatch({ type: 'DELETE_TODO_START', payload: { id } });
 
     try {
-      const response = await fetch(`/api/tasks/${id}`, {
+      const response = await fetch(getApiUrl(`/api/tasks/${id}`), {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

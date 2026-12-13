@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from 'react';
+import { getApiUrl } from '../utils/apiConfig';
 
 const AuthContext = createContext();
 
@@ -26,7 +27,7 @@ export function AuthProvider({ children }) {
         credentials: 'include',
       };
       
-      const res = await fetch('/api/users/logon', options);
+      const res = await fetch(getApiUrl('/api/users/logon'), options);
       const data = await res.json();
       
       if (res.status === 200 && data.csrfToken) {
@@ -51,10 +52,56 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const register = async (userFirstName, userLastName, userEmail, password) => {
+    try {
+      const options = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          firstName: userFirstName,
+          lastName: userLastName,
+          email: userEmail, 
+          password 
+        }),
+        credentials: 'include',
+      };
+      
+      const res = await fetch(getApiUrl('/api/users/register'), options);
+      const data = await res.json();
+      
+      if (res.status === 201 || (res.status === 200 && data.data?.jwt)) {
+        // User created successfully, now log them in
+        const jwtToken = data.data?.jwt || data.jwt;
+        if (jwtToken) {
+          setEmail(userEmail);
+          setFirstName(userFirstName);
+          setLastName(userLastName);
+          setToken(jwtToken);
+          return { success: true };
+        } else {
+          return {
+            success: false,
+            error: 'Registration successful but login failed. Please try logging in.',
+          };
+        }
+      } else {
+        return {
+          success: false,
+          error: data?.message || 'Registration failed. Please try again.',
+        };
+      }
+    } catch (error) {
+      return {
+        success: false,
+        error: 'Network error during registration: ' + error.message,
+      };
+    }
+  };
+
   const logout = async () => {
     try {
       if (token) {
-        const response = await fetch('/api/users/logoff', {
+        const response = await fetch(getApiUrl('/api/users/logoff'), {
           method: 'POST',
           headers: { 
             'X-CSRF-TOKEN': token 
@@ -83,6 +130,7 @@ export function AuthProvider({ children }) {
     token,
     isAuthenticated: !!token,
     login,
+    register,
     logout,
   };
   

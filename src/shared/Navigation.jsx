@@ -47,13 +47,20 @@ function Navigation() {
           </>
         )}
 
-        {/* Conditional Route for Unauthenticated Users */}
+        {/* Conditional Routes for Unauthenticated Users */}
         {!isAuthenticated && (
-          <li>
-            <NavLink to="/login" style={navLinkStyle}>
-              Login
-            </NavLink>
-          </li>
+          <>
+            <li>
+              <NavLink to="/login" style={navLinkStyle}>
+                Login
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/register" style={navLinkStyle}>
+                Register
+              </NavLink>
+            </li>
+          </>
         )}
       </ul>
     </nav>
