@@ -179,7 +179,9 @@ jobs:
 
 3. **Enable GitHub Pages**:
    - Go to your repository → Settings → Pages
-   - Set source to "GitHub Actions"
+   - Under "Build and deployment", set source to "Deploy from a branch"
+   - Select the `gh-pages` branch and `/ (root)` folder
+   - Click "Save"
 
 4. **Push to main** - GitHub Actions automatically deploys!
 
