@@ -34,8 +34,9 @@ export function AuthProvider({ children }) {
         // Prefer explicit email from the server, fallback to the submitted email or name
         const resolvedEmail = data.email || userEmail || data.name || '';
         setEmail(resolvedEmail);
-        setFirstName(data.firstName || '');
-        setLastName(data.lastName || '');
+        const [first = '', ...rest] = (data.name || '').split(' ');
+        setFirstName(data.firstName || first);
+        setLastName(data.lastName || rest.join(' '));
         setToken(data.csrfToken);
         return { success: true };
       } else {
@@ -52,16 +53,16 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const register = async (userFirstName, userLastName, userEmail, password) => {
+  const register = async (userFirstName, userLastName, userEmail, password, recaptchaToken) => {
     try {
       const options = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
-          firstName: userFirstName,
-          lastName: userLastName,
+          name: `${userFirstName} ${userLastName}`.trim(),
           email: userEmail, 
-          password 
+          password,
+          recaptchaToken,
         }),
         credentials: 'include',
       };

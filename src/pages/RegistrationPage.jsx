@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
+import Recaptcha from '../components/Recaptcha';
 
 function RegistrationPage() {
   const { register, isAuthenticated } = useAuth();
@@ -18,6 +19,7 @@ function RegistrationPage() {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [generalError, setGeneralError] = useState('');
+  const [recaptchaToken, setRecaptchaToken] = useState('');
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -65,7 +67,16 @@ function RegistrationPage() {
     } else if (formData.password.length < 8) {
       newErrors.password = 'Password must be at least 8 characters long';
     } else if (!isStrongPassword(formData.password)) {
-      newErrors.password = 'Password must contain at least one uppercase letter, one lowercase letter, and one number';
+      newErrors.password = 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character';
+    }
+
+    const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
+    if (fullName.length < 3 || fullName.length > 30) {
+      newErrors.lastName = 'First and last name together must be 3-30 characters';
+    }
+
+    if (!recaptchaToken) {
+      newErrors.recaptcha = 'Please complete the reCAPTCHA';
     }
 
     if (formData.password !== formData.confirmPassword) {
@@ -86,7 +97,8 @@ function RegistrationPage() {
     const hasUpperCase = /[A-Z]/.test(password);
     const hasLowerCase = /[a-z]/.test(password);
     const hasNumber = /[0-9]/.test(password);
-    return hasUpperCase && hasLowerCase && hasNumber;
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+    return hasUpperCase && hasLowerCase && hasNumber && hasSpecial;
   }
 
   // Handle form submission
@@ -107,7 +119,8 @@ function RegistrationPage() {
       formData.firstName,
       formData.lastName,
       formData.email,
-      formData.password
+      formData.password,
+      recaptchaToken
     );
 
     setIsLoading(false);
@@ -239,7 +252,7 @@ function RegistrationPage() {
             </p>
           )}
           <p style={{ fontSize: '12px', color: '#666', marginTop: '4px' }}>
-            Password requirements: At least 8 characters, 1 uppercase, 1 lowercase, 1 number
+            Password requirements: At least 8 characters, 1 uppercase, 1 lowercase, 1 number, 1 special character
           </p>
         </div>
 
@@ -268,6 +281,13 @@ function RegistrationPage() {
             </p>
           )}
         </div>
+
+        <Recaptcha onChange={setRecaptchaToken} />
+        {errors.recaptcha && (
+          <p style={{ color: '#d32f2f', fontSize: '12px', marginBottom: '16px' }}>
+            {errors.recaptcha}
+          </p>
+        )}
 
         {/* Submit Button */}
         <button 

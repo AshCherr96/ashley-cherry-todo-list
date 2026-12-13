@@ -16,7 +16,7 @@ Your React + Vite frontend is now ready for production deployment. This guide co
 
 - **Project Name**: ashley-cherry-todo-list
 - **Framework**: React 19 + Vite
-- **Backend URL**: https://ctd-learns-node-l42tx.ondigitalocean.app
+- **Backend URL**: https://ashbcherr-node-homework.onrender.com
 - **Build Output**: `dist/` directory
 - **API Integration**: Configured via `VITE_API_URL` environment variable
 
@@ -58,7 +58,7 @@ VITE_RECAPTCHA_SITE_KEY=your_recaptcha_site_key_here
 
 **Production (.env.production)**:
 ```
-VITE_API_URL=https://ctd-learns-node-l42tx.ondigitalocean.app
+VITE_API_URL=https://ashbcherr-node-homework.onrender.com
 VITE_RECAPTCHA_SITE_KEY=your_recaptcha_site_key_here
 ```
 - In production, all API calls use the absolute URL
@@ -92,7 +92,7 @@ VITE_RECAPTCHA_SITE_KEY=your_recaptcha_site_key_here
 
 5. **Add Environment Variables**:
    - In Vercel Dashboard → Settings → Environment Variables
-   - Add: `VITE_API_URL` = `https://ctd-learns-node-l42tx.ondigitalocean.app`
+   - Add: `VITE_API_URL` = `https://ashbcherr-node-homework.onrender.com`
    - Add: `VITE_RECAPTCHA_SITE_KEY` = your key
 
 6. **Click "Deploy"**
@@ -127,7 +127,7 @@ VITE_RECAPTCHA_SITE_KEY=your_recaptcha_site_key_here
 
 5. **Add Environment Variables**:
    - In Netlify Dashboard → Site settings → Build & deploy → Environment
-   - Add: `VITE_API_URL` = `https://ctd-learns-node-l42tx.ondigitalocean.app`
+   - Add: `VITE_API_URL` = `https://ashbcherr-node-homework.onrender.com`
    - Add: `VITE_RECAPTCHA_SITE_KEY` = your key
 
 6. **Deploy** - Netlify handles the rest!
@@ -211,7 +211,7 @@ jobs:
 
 5. **Add Environment Variables**:
    - In Railway Dashboard → Variables
-   - Add: `VITE_API_URL` = `https://ctd-learns-node-l42tx.ondigitalocean.app`
+   - Add: `VITE_API_URL` = `https://ashbcherr-node-homework.onrender.com`
    - Add: `VITE_RECAPTCHA_SITE_KEY` = your key
 
 6. **Deploy** - Railway handles everything!
@@ -255,7 +255,7 @@ preview: {
 
 4. **Add Environment Variables**:
    - In Render Dashboard → Environment
-   - Add: `VITE_API_URL` = `https://ctd-learns-node-l42tx.ondigitalocean.app`
+   - Add: `VITE_API_URL` = `https://ashbcherr-node-homework.onrender.com`
    - Add: `VITE_RECAPTCHA_SITE_KEY` = your key
 
 5. **Deploy**:
@@ -272,10 +272,11 @@ preview: {
 
 ## 🌐 Backend Configuration
 
-Your backend is already configured for production:
+The live frontend uses the backend at `https://ashbcherr-node-homework.onrender.com`, which allows `https://ashley-cherry-todo-list.onrender.com` via CORS (`FRONTEND_ORIGIN`). The previous CTD DigitalOcean backend only allows `http://localhost:3001`, so browser requests to it from Render fail with "Failed to fetch".
 
-✅ CORS enabled for frontend origins
-✅ All API endpoints working
+Registration requires a reCAPTCHA v2 checkbox: set `VITE_RECAPTCHA_SITE_KEY` on the Render frontend, and make sure the backend has the matching `RECAPTCHA_SECRET`. Set `VITE_API_URL` on Render to the backend URL above and redeploy the frontend.
+
+✅ API endpoints respond
 ✅ JWT authentication
 ✅ Security headers (Helmet)
 ✅ Rate limiting
@@ -283,7 +284,7 @@ Your backend is already configured for production:
 
 **Important**: The backend URL in production is:
 ```
-https://ctd-learns-node-l42tx.ondigitalocean.app
+https://ashbcherr-node-homework.onrender.com
 ```
 
 Make sure this URL is set in your production environment variables on whatever platform you deploy to.
