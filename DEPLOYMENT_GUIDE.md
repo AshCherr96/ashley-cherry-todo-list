@@ -138,7 +138,21 @@ export default defineConfig({
 });
 ```
 
-2. **Create `.github/workflows/deploy.yml`**:
+2. **Configure Router with basename** (required for routing to work):
+
+The app automatically uses Vite's `base` path for routing. This is already configured in `src/main.jsx`:
+```javascript
+// src/main.jsx - Already configured to use Vite's BASE_URL
+const basename = import.meta.env.BASE_URL;
+
+<BrowserRouter basename={basename}>
+  {/* Your app routes */}
+</BrowserRouter>
+```
+
+**Why this matters**: Without the `basename`, routes won't match when the app is at `/ashley-cherry-todo-list/`. Visitors would see the 404 page even though files are deployed correctly.
+
+3. **Create `.github/workflows/deploy.yml`**:
 ```yaml
 name: Deploy to GitHub Pages
 
