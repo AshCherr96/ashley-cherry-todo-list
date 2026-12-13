@@ -6,7 +6,7 @@
 
 👉 **[View the Live App on Render](https://ashley-cherry-todo-list.onrender.com)**
 
-The application is currently deployed on Render and accessible to the public. See [Option 5: Render (Current)](#option-5-render-current-deployment) below for details.
+The application is currently deployed on Render and accessible to the public. See [Option 5: Render (Current) ⭐ LIVE](#option-5-render-current-live) below for details.
 
 ## Overview
 
