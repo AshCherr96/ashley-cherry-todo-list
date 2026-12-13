@@ -3,7 +3,9 @@
 A modern, highly optimized workflow manager built with React. This application transforms a standard task tracker into a robust, portfolio-worthy project featuring client-side sanitization, strict form validations, dynamic theme design tokens, and responsive layouts designed for any device size.
 
 ## Live Demo:
-This is currently not a deployed live site.
+👉 **[View the Live App on Render](https://ashley-cherry-todo-list.onrender.com)**
+
+The application is deployed and running on Render. No installation needed - just visit the link above!
 
 ## 💻 How to View the Project (Local Preview)
 
@@ -84,11 +86,11 @@ Mobile-First Targets: Leveraged flexible flexbox grid architectures and forced s
 ----------------------------------------------------------------------
 
 🔮 Future Improvements
-Production Web Hosting: Setting up build triggers to deploy a live, public instance on Vercel or Netlify.
-
 Extended Local Database Storage: Integrating native user profiling cache syncs directly with permanent persistent browser structures.
 
 Drag-and-Drop Prioritization: Enabling intuitive, tactile drag handlers to visually re-arrange task priority records on the fly.
+
+Additional Deployment Platforms: Extending deployment to GitHub Pages, Vercel, and Netlify for geographic redundancy and performance optimization.
 
 ------------------------------------------------------------
 
