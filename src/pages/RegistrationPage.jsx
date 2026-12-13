@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
 import Recaptcha from '../components/Recaptcha';
@@ -20,6 +20,8 @@ function RegistrationPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [generalError, setGeneralError] = useState('');
   const [recaptchaToken, setRecaptchaToken] = useState('');
+  const [recaptchaStatus, setRecaptchaStatus] = useState('loading');
+  const recaptchaRef = useRef(null);
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -41,6 +43,13 @@ function RegistrationPage() {
         ...prev,
         [name]: ''
       }));
+    }
+  }
+
+  function handleRecaptchaChange(token) {
+    setRecaptchaToken(token);
+    if (token) {
+      setErrors(prev => ({ ...prev, recaptcha: '' }));
     }
   }
 
@@ -115,15 +124,20 @@ function RegistrationPage() {
 
     setIsLoading(true);
     
-    const result = await register(
-      formData.firstName,
-      formData.lastName,
-      formData.email,
-      formData.password,
-      recaptchaToken
-    );
-
-    setIsLoading(false);
+    let result;
+    try {
+      result = await register(
+        formData.firstName,
+        formData.lastName,
+        formData.email,
+        formData.password,
+        recaptchaToken
+      );
+    } finally {
+      setRecaptchaToken('');
+      setIsLoading(false);
+      recaptchaRef.current?.reset();
+    }
 
     if (!result.success) {
       setGeneralError(result.error || 'Registration failed. Please try again.');
@@ -282,8 +296,8 @@ function RegistrationPage() {
           )}
         </div>
 
-        <Recaptcha onChange={setRecaptchaToken} />
-        {errors.recaptcha && (
+        <Recaptcha ref={recaptchaRef} onChange={handleRecaptchaChange} onLoadStatusChange={setRecaptchaStatus} />
+        {errors.recaptcha && recaptchaStatus === 'ready' && (
           <p style={{ color: '#d32f2f', fontSize: '12px', marginBottom: '16px' }}>
             {errors.recaptcha}
           </p>
