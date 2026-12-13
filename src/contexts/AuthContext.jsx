@@ -69,21 +69,13 @@ export function AuthProvider({ children }) {
       const res = await fetch(getApiUrl('/api/users/register'), options);
       const data = await res.json();
       
-      if (res.status === 201 || (res.status === 200 && data.data?.jwt)) {
-        // User created successfully, now log them in
-        const jwtToken = data.data?.jwt || data.jwt;
-        if (jwtToken) {
-          setEmail(userEmail);
-          setFirstName(userFirstName);
-          setLastName(userLastName);
-          setToken(jwtToken);
-          return { success: true };
-        } else {
-          return {
-            success: false,
-            error: 'Registration successful but login failed. Please try logging in.',
-          };
-        }
+      if ((res.status === 201 || res.status === 200) && data.csrfToken) {
+        // User created successfully with CSRF token for protected requests
+        setEmail(userEmail);
+        setFirstName(userFirstName);
+        setLastName(userLastName);
+        setToken(data.csrfToken);
+        return { success: true };
       } else {
         return {
           success: false,
