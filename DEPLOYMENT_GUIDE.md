@@ -242,8 +242,16 @@ jobs:
 3. **Configure the Service**:
    - **Environment**: Node
    - **Build Command**: `npm install && npm run build`
-   - **Start Command**: `npm run preview` (or `npm run dev` for development)
+   - **Start Command**: `npm run preview`
    - **Publish Directory**: `dist`
+
+**Important**: The app is configured to listen on `0.0.0.0` (all interfaces) when running in preview mode, allowing Render to reach it from outside the container. This is set in `vite.config.js`:
+```javascript
+preview: {
+  port: 3001,
+  host: '0.0.0.0',
+}
+```
 
 4. **Add Environment Variables**:
    - In Render Dashboard → Environment
